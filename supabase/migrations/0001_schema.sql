@@ -33,8 +33,12 @@ create table if not exists public.user_checkpoints(
 create table if not exists public.content_meta(id int primary key default 1, content_version bigint default 1);
 insert into public.content_meta(id) values(1) on conflict do nothing;
 
-create or replace function public.bump_content_version() returns trigger language plpgsql as $$
-begin update public.content_meta set content_version=content_version+1 where id=1; new.updated_at=now(); return new; end $$;
+create or replace function public.bump_content_version() returns trigger language plpgsql security definer set search_path=public as $$
+begin
+ if tg_op='UPDATE' then new.version=old.version+1; end if;
+ update public.content_meta set content_version=content_version+1 where id=1;
+ new.updated_at=now(); return new;
+end $$;
 drop trigger if exists trg_scn_bump on public.scenarios;
 create trigger trg_scn_bump before insert or update on public.scenarios for each row execute function public.bump_content_version();
 
@@ -43,6 +47,8 @@ begin insert into public.profiles(id,display_name) values(new.id,split_part(new.
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
 
+create or replace function public.my_role() returns text language sql stable security definer set search_path=public as $$
+ select role from profiles where id=auth.uid() $$;
 create or replace function public.is_staff() returns boolean language sql stable security definer set search_path=public as $$
  select exists(select 1 from profiles where id=auth.uid() and role in ('admin','reviewer')) $$;
 
@@ -56,7 +62,7 @@ alter table public.user_checkpoints enable row level security;
 alter table public.content_meta enable row level security;
 
 drop policy if exists p_prof_r on public.profiles; create policy p_prof_r on public.profiles for select using (id=auth.uid() or public.is_staff());
-drop policy if exists p_prof_u on public.profiles; create policy p_prof_u on public.profiles for update using (id=auth.uid()) with check (id=auth.uid() and role=(select role from public.profiles where id=auth.uid()));
+drop policy if exists p_prof_u on public.profiles; create policy p_prof_u on public.profiles for update using (id=auth.uid()) with check (id=auth.uid() and role=public.my_role());
 drop policy if exists p_cert_r on public.certifications; create policy p_cert_r on public.certifications for select using (active or public.is_staff());
 drop policy if exists p_cert_w on public.certifications; create policy p_cert_w on public.certifications for all using (public.is_staff()) with check (public.is_staff());
 drop policy if exists p_scn_r on public.scenarios; create policy p_scn_r on public.scenarios for select using (status='published' or public.is_staff());

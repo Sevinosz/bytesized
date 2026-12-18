@@ -3,8 +3,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet"/></head>
 <body><div id="root"><p style="font:16px system-ui;padding:24px">Loading ByteSized…</p></div>
 <script>
-window.addEventListener("error",function(e){var r=document.getElementById("root");
-if(r&&r.children.length===1&&r.firstChild.tagName==="P"){var m=String(e.message||"unknown error").replace(/</g,"&lt;");
-r.innerHTML='<div style="font:16px system-ui;padding:24px;max-width:36rem"><b>ByteSized failed to start.</b><p>'+m+'</p><button style="min-height:44px;padding:0 16px" onclick="(async()=>{for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload()})()">Clear cached app and reload</button></div>';}});
+(function(){
+var had=!!(navigator.serviceWorker&&navigator.serviceWorker.controller),done=0;
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!done){done=1;location.reload();}});
+function show(m){var r=document.getElementById("root");
+if(r&&r.children.length===1&&r.firstChild.tagName==="P"){
+r.innerHTML='<div style="font:16px system-ui;padding:24px;max-width:36rem"><b>ByteSized failed to start.</b><p>'+String(m||"The app did not finish loading.").replace(/</g,"&lt;")+'</p><button style="min-height:44px;padding:0 16px" id="bs-reset">Clear cached app and reload</button></div>';
+document.getElementById("bs-reset").onclick=async function(){try{for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister();for(const k of await caches.keys())await caches.delete(k);}catch(e){}location.reload();};}}
+window.addEventListener("error",function(e){show(e.message);});
+window.addEventListener("unhandledrejection",function(e){show(e.reason&&e.reason.message);});
+setTimeout(function(){show();},8000);
+})();
 </script>
 <script type="module" src="/src/main.tsx"></script></body></html>

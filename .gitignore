@@ -1,6 +1,12 @@
-
-.env*
-.vercel
 node_modules/
 dist/
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vercel/
+.supabase/
+supabase/.temp/
+.backup-*/
+*.log
+*.bak
