@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/drills.tsx","./src/components/errorboundary.tsx","./src/components/player.tsx","./src/data/seedscenarios.ts","./src/lib/bytesizeddb.ts","./src/lib/env.ts","./src/lib/reset.ts","./src/lib/schema.ts","./src/lib/srs.ts","./src/lib/supabase.ts","./src/pages/admin.tsx","./vite.config.ts"],"errors":true,"version":"5.9.3"}

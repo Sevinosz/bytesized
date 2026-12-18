@@ -1,2 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>ByteSized</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"/></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#0f1b2d"/><title>ByteSized</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet"/></head>
+<body><div id="root"><p style="font:16px system-ui;padding:24px">Loading ByteSized…</p></div>
+<script>
+window.addEventListener("error",function(e){var r=document.getElementById("root");
+if(r&&r.children.length===1&&r.firstChild.tagName==="P"){var m=String(e.message||"unknown error").replace(/</g,"&lt;");
+r.innerHTML='<div style="font:16px system-ui;padding:24px;max-width:36rem"><b>ByteSized failed to start.</b><p>'+m+'</p><button style="min-height:44px;padding:0 16px" onclick="(async()=>{for(const g of await navigator.serviceWorker.getRegistrations())await g.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload()})()">Clear cached app and reload</button></div>';}});
+</script>
+<script type="module" src="/src/main.tsx"></script></body></html>

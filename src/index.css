@@ -1,3 +1,13 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:#eef1f5;color:#0f1b2d}
+:focus-visible{outline:3px solid #0f1b2d;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(.97)}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rise{animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.sweep{transform-origin:left;animation:sweep .6s cubic-bezier(.2,.7,.2,1) both}
+button[aria-pressed="true"],button[aria-checked="true"]{animation:pop .18s ease-out}
+[role="status"]{animation:rise .3s both}
+button{transition:background-color .15s,transform .1s}
+button:not(:disabled):active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
