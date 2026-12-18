@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type DragEvent } from "react";
 const btn = "min-h-11 px-3 rounded border-2 border-ink text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-500";
 type Done = (ok: boolean) => void;
 
@@ -15,7 +15,7 @@ export function CommandDrill({ p, onDone, initial = [] as string[], onChange }: 
   const [built, setBuilt] = useState<string[]>(initial);
   const upd = (n: string[]) => { setBuilt(n); onChange?.(n); };
   const free = p.tokens.filter((t: string) => !built.includes(t));
-  const drop = (e: React.DragEvent) => { const t = e.dataTransfer.getData("t"); if (t) upd([...built, t]); };
+  const drop = (e: DragEvent) => { const t = e.dataTransfer.getData("t"); if (t) upd([...built, t]); };
   return <div><p className="mb-3">{p.prompt}</p>
     <div onDragOver={e => e.preventDefault()} onDrop={drop} aria-label="Command line" className="min-h-14 p-2 border-2 border-dashed border-ink font-mono flex flex-wrap gap-2">
       {built.map((t, i) => <button key={i} className={btn} onClick={() => upd(built.filter((_, j) => j !== i))} aria-label={`Remove ${t}`}>{t}</button>)}

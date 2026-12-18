@@ -14,7 +14,7 @@ export const Scenario = z.object({
   kind: z.enum(["log", "command", "policy"]), payload: z.unknown(),
 }).superRefine((s, ctx) => {
   const r = { log: LogPayload, command: CommandPayload, policy: PolicyPayload }[s.kind].safeParse(s.payload);
-  if (!r.success) r.error.issues.forEach(i => ctx.addIssue({ ...i, path: ["payload", ...i.path] }));
+  if (!r.success) r.error.issues.forEach(i => ctx.addIssue({ code: "custom", message: i.message, path: ["payload", ...i.path] }));
   if (s.status === "published" && !s.reviewed_at) ctx.addIssue({ code: "custom", path: ["reviewed_at"], message: "published content must be human-reviewed" });
 });
 export type ScenarioT = z.infer<typeof Scenario>;
