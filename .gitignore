@@ -10,3 +10,5 @@ supabase/.temp/
 .backup-*/
 *.log
 *.bak
+.vercel
+.env*

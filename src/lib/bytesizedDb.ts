@@ -80,3 +80,9 @@ export const clearCheckpoint = async (id: string) => (await db).delete("checkpoi
 export const getCheckpoint = async (id: string) => (await db).get("checkpoints", id);
 export const getProgress = async () => (await db).getAll("progress");
 export const getMisc = async () => (await db).getAll("misc") as Promise<Miscon[]>;
+/** Wipes per-user local data (progress, misconceptions, checkpoints, unsynced outbox). Content cache is kept. */
+export async function clearUserData() {
+  const d = await db;
+  for (const s of ["progress", "misc", "checkpoints", "outbox"] as const) await d.clear(s);
+  set({ pending: 0, signedOut: false, error: undefined, status: "idle" });
+}
